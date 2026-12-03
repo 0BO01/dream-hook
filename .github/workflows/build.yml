@@ -19,9 +19,14 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Generate Gradle Wrapper
-      run: gradle wrapper --gradle-version 8.5
-      
+    # 使用 setup-gradle 并固定版本
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: '7.4.2'
+
+    # 注意：此处已删除 "Generate Gradle Wrapper" 步骤
+
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
