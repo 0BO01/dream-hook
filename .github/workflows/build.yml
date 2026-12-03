@@ -19,9 +19,8 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    # 🌟 关键步骤：自动生成缺失的 gradlew 文件
     - name: Generate Gradle Wrapper
-      run: gradle wrapper
+      run: gradle wrapper --gradle-version 7.4.2
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
